@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>coba</title>
+  <style>
+    :root {
+      --primary-color: #007b5e;
+      --bg-color: #ffffff;
+      --text-color: #000000;
+    }
+
+    body.dark-mode {
+      --bg-color: #1a1a1a;
+      --text-color: #f0f0f0;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header, footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .btn-group {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #005f4c;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    .wisata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .wisata-item {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #fafafa;
+    }
+
+    .wisata-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    aside {
+      background-color: #f0f0f0;
+      padding: 1rem;
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .dark-mode aside {
+      background-color: #333;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kota Bandung</h1>
+    <p>Kota Sejuk Penuh Sejarah dan Wisata</p>
+  </header>
+
+  <div class="dark-toggle">
+    <button onclick="toggleDarkMode()">🌓 Mode Gelap/Terang</button>
+  </div>
+
+  <main>
+    <div class="btn-group">
+      <button onclick="toggleSection('sejarah')">Tampilkan/Sembunyikan Sejarah</button>
+      <button onclick="toggleSection('geografis')">Tampilkan/Sembunyikan Geografis</button>
+      <button onclick="toggleSection('wisata')">Tampilkan/Sembunyikan Wisata</button>
+    </div>
+
+    <section id="sejarah">
+      <h2>Sejarah Kota Bandung</h2>
+      <p>Bandung resmi berdiri tahun 1810 dan dikenal sebagai pusat pergerakan nasional. Konferensi Asia Afrika tahun 1955 menambah nilai historis kota ini.</p>
+    </section>
+
+    <section id="geografis">
+      <h2>Letak Geografis</h2>
+      <p>Bandung berada di ketinggian ±768 meter di atas permukaan laut dan dikelilingi pegunungan, membuat udaranya sejuk sepanjang tahun.</p>
+    </section>
+
+    <section id="wisata">
+      <h2>Tempat Wisata di Bandung</h2>
+      <div class="wisata-grid">
+        <div class="wisata-item">
+          <img src="images/kwhh.jpg" alt="Kawah Putih">
+          <p><strong>Kawah Putih</strong> – Danau vulkanik dengan air putih kehijauan di Ciwidey.</p>
+        </div>
+        <div class="wisata-item">
+          <img src="images/lmm.jpg" alt="Farm House Lembang">
+          <p><strong>Farm House</strong> – Tempat wisata bertema Eropa yang cocok untuk keluarga.</p>
+        </div>
+        <div class="wisata-item">
+          <img src="images/jll.jpg" alt="Jalan Braga">
+          <p><strong>Jalan Braga</strong> – Jalan legendaris dengan nuansa klasik kolonial.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <h3>Fakta Menarik</h3>
+      <p>Bandung berasal dari kata "bendung" karena terbentuk akibat pembendungan Sungai Citarum purba.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Kota Bandung | Dibuat dengan ❤️ oleh [ripaaaa]</p>
+  </footer>
+
+  <script>
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+
+</body>
+</html>
